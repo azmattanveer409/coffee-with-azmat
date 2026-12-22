@@ -1,64 +1,34 @@
-# ☕ Coffee with Azmat
+# Coffee with Azmat
 
-### A Small Conversation. A Better Direction.
+## Run locally
+Open `index.html`, or run `python -m http.server` and visit http://localhost:8000
 
-**Coffee with Azmat** is a personal guidance platform designed to make meaningful conversations, educational guidance, and career discussions affordable and accessible.
+## Connect bookings (free)
+1. Create a Google Sheet. Keep sharing **Restricted**.
+2. Extensions > Apps Script, paste `Code.gs`, save.
+3. Run `setup` once and approve the permissions.
+4. Deploy > New deployment > Web app. Execute as **Me**, access **Anyone**.
+5. Copy the `/exec` URL into `endpoint` in `script.js`.
+6. Send a test request and check the Sheet.
+After editing the script: Deploy > Manage deployments > Edit > New version.
 
-The idea is simple: Sometimes, a short conversation can help someone discover a new perspective, explore opportunities, or find a better direction for their future.
+## Publish on GitHub Pages
+1. Create a public repository, e.g. `coffee-with-azmat`.
+2. Upload `index.html`, `style.css`, `script.js`.
+3. Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save.
+4. Your site appears at `https://USERNAME.github.io/coffee-with-azmat/`.
 
-**No actual coffee is served.** Coffee represents a friendly and meaningful conversation.
+Cloudflare Pages: Workers & Pages > create a Pages project > upload the same files.
 
----
+## Personalise
+- Profile: replace the bracketed text in `index.html`. Put `<img src="photo.jpg" alt="Azmat">` inside `.photo` and upload the photo.
+- Contact and payment text: edit `CONFIG` in `script.js`.
 
-## 🎯 Our Purpose
+## Manage bookings
+Each row is one request. Review it, set **Booking status** to Approved, email payment instructions, check the money in your Easypaisa/JazzCash history (not a screenshot), set **Verified**, then **Confirmed** and email the time and place.
 
-To create an accessible space where students, graduates, and young individuals can discuss their educational choices, career ambitions, professional development, and future goals.
-
-## 💡 Areas of Discussion
-
-- 🎓 **Educational Guidance:** Academic planning, subject selection, university options, and scholarships.
-- 💼 **Career Guidance:** Career exploration, professional opportunities, and career planning.
-- 🤖 **Technology & AI:** Artificial intelligence, prompt engineering, digital tools, and emerging technologies.
-- 📈 **Personal Development:** Goal setting, productivity, time management, and skill development.
-- 🚀 **Future Planning:** Exploring opportunities, identifying priorities, and developing practical action plans.
-
-## ☕ Session Details
-
-| Feature | Details |
-|---|---|
-| **Session Contribution** | PKR 100 |
-| **Duration** | 20 Minutes |
-| **Online Meetings** | Available |
-| **In-Person Meetings** | Supervised public meetings |
-| **Payment Methods** | Easypaisa / JazzCash |
-| **Booking** | Subject to availability and confirmation |
-
-## ✨ Website Features
-
-- Clean, modern, and responsive design.
-- Simple conversation booking interface.
-- Online and supervised in-person meeting requests.
-- Educational and career guidance categories.
-- Google Sheets-based booking management.
-- Google Apps Script backend integration.
-- Manual payment verification.
-- Mobile-friendly user experience.
-
-## 🛠️ Technology Stack
-
-- **HTML5**
-- **CSS3**
-- **JavaScript**
-- **Google Apps Script**
-- **Google Sheets**
-- **GitHub Pages**
-
-## 📂 Project Structure
-
-```text
-coffee-with-azmat/
-├── index.html
-├── style.css
-├── script.js
-├── Code.gs
-└── README.md
+## Limits
+- Email and payment checks are manual. The site does not block double bookings.
+- The form is public, so spam is possible. A hidden trap field catches only simple bots.
+- Delete old records you no longer need.
+- For minors, contact the guardian yourself before confirming; a ticked box is not proof.
