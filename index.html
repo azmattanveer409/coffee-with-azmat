@@ -1,191 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coffee with Azmat | A Small Conversation. A Better Direction.</title>
-  <meta name="description" content="Meaningful conversations about education, career development, technology, AI and data analytics.">
-  <meta name="theme-color" content="#fdfaf6">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee with Azmat</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-
 <body id="home">
 
-  <header class="header">
-    <div class="container nav-container">
-      <a href="#home" class="logo">Coffee <span>with Azmat</span></a>
-      <nav class="nav">
-        <a href="#about">About</a>
-        <a href="#topics">Topics</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a href="#contact" class="btn btn-primary nav-button">Book a Conversation</a>
-      <button class="menu-toggle" aria-label="Open navigation menu"><span></span><span></span></button>
-    </div>
-  </header>
+<header>
+  <a class="logo" href="#home">☕ Coffee with Azmat</a>
+  <button class="menu-toggle" aria-label="Menu">☰</button>
+  <nav class="nav">
+    <a href="#about">About</a><a href="#topics">Topics</a><a href="#how">How It Works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <main>
+<main>
+<section class="hero">
+  <div>
+    <h1>Coffee with Azmat</h1>
+    <p class="tag">A Small Conversation. A Better Direction.</p>
+    <p>Guidance, learning, technology and data for a brighter future.</p>
+    <a class="btn" href="#contact">Book a Conversation</a>
+    <a class="btn outline" href="#topics">Explore Topics</a>
+  </div>
+  <img src="laptop.jpg" alt="Laptop and workspace">
+</section>
 
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="eyebrow"><span class="eyebrow-line"></span>A SPACE FOR MEANINGFUL CONVERSATIONS</div>
-          <h1>A Small Conversation. <span>A Better Direction.</span></h1>
-          <p class="hero-description">Guidance, learning, technology and data for a brighter future.</p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Book a Conversation →</a>
-            <a href="#topics" class="text-link">Explore Topics →</a>
-          </div>
-          <div class="hero-bottom"><p>LEARN. DISCUSS. GROW.</p></div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-image-frame"><img src="laptop.jpg" alt="Laptop and workspace"></div>
-          <div class="hero-image-label">IDEAS THAT MOVE YOU FORWARD</div>
-          <div class="hero-floating-card">
-            <span>✳</span>
-            <div><strong>Think Better.</strong><p>Move Forward.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section id="about" class="center">
+  <h2>About Me</h2>
+  <img class="dp" src="azmat.jpg" alt="Azmat Tanveer">
+  <h3>Azmat Tanveer</h3>
+  <p><b>Educator | Data Analyst | Machine Learning</b></p>
+  <p>I am a Mathematics graduate interested in education, technology, artificial intelligence and data analytics.</p>
+  <p><b>Education:</b> BS Mathematics, Abbottabad University of Science and Technology<br>
+  <b>Experience:</b> Mathematics Subject Specialist, Data Analyst<br>
+  <b>Skills:</b> Python, SQL, Excel, Power BI, Machine Learning</p>
+</section>
 
-    <section class="intro-strip">
-      <div class="container intro-strip-inner">
-        <p>EDUCATION</p><span>✳</span><p>TECHNOLOGY</p><span>✳</span><p>CAREER</p><span>✳</span><p>PERSONAL GROWTH</p><span>✳</span><p>NEW IDEAS</p>
-      </div>
-    </section>
+<section id="topics" class="alt center">
+  <h2>What We Can Discuss</h2>
+  <div class="grid">
+    <article class="card"><img src="career.jpg" alt=""><h3>Career Guidance</h3><p>Career paths, opportunities and skills.</p></article>
+    <article class="card"><img src="education.jpg" alt=""><h3>Educational Guidance</h3><p>Study strategies, scholarships and planning.</p></article>
+    <article class="card"><img src="technology.jpg" alt=""><h3>Technology &amp; AI</h3><p>AI and emerging technologies.</p></article>
+    <article class="card"><img src="analytics.jpg" alt=""><h3>Data Analytics</h3><p>Python, SQL, Excel and Power BI.</p></article>
+    <article class="card"><img src="development.jpg" alt=""><h3>Personal Development</h3><p>Communication, thinking and learning habits.</p></article>
+    <article class="card"><img src="future.jpg" alt=""><h3>Future Planning</h3><p>Goals and future possibilities.</p></article>
+  </div>
+</section>
 
-    <section class="about section" id="about">
-      <div class="container">
-        <div class="about-heading">
-          <div class="eyebrow"><span class="eyebrow-line"></span>A LITTLE ABOUT ME</div>
-          <h2>About Me</h2>
-          <p>Welcome to Coffee with Azmat, a space for meaningful conversations about education, career development, technology and personal growth.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-image-wrap">
-            <img src="azmat.jpg" alt="Portrait of Azmat Tanveer">
-            <div class="about-image-caption"><span>AZMAT TANVEER</span><span>EDUCATOR &amp; DATA ANALYST</span></div>
-          </div>
-          <div class="about-content">
-            <span class="small-label">MY JOURNEY</span>
-            <h3>Learning, Exploring, and Sharing Ideas.</h3>
-            <p>I am a Mathematics graduate with an interest in education, technology, artificial intelligence and data analytics.</p>
-            <p>My academic and professional journey has allowed me to explore analytical thinking, problem-solving, teaching and data-driven decision-making. I believe knowledge becomes more valuable when it is shared in a simple, meaningful way.</p>
-            <div class="profile-details">
-              <div class="profile-detail"><span>01</span><div><h4>Education</h4><p>BS Mathematics<br>Abbottabad University of Science and Technology</p></div></div>
-              <div class="profile-detail"><span>02</span><div><h4>Professional Experience</h4><p>Mathematics Subject Specialist<br>Data Analyst experience</p></div></div>
-              <div class="profile-detail"><span>03</span><div><h4>Technical Skills</h4><p>Python, SQL, Excel, Power BI, Data Analysis and Machine Learning</p></div></div>
-            </div>
-            <a href="#topics" class="text-link">Explore What We Can Discuss →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="center">
+  <img class="wide" src="innovation.jpg" alt="Light bulb">
+  <h2>Ideas. Innovation. Possibility.</h2>
+  <p>Technology is changing how we study and work. Keep learning.</p>
+</section>
 
-    <section class="topics section" id="topics">
-      <div class="container">
-        <div class="centered-heading">
-          <div class="eyebrow">AREAS OF INTEREST</div>
-          <h2>What We Can Discuss</h2>
-          <p>Explore different areas of knowledge and discover useful perspectives.</p>
-        </div>
-        <div class="topics-grid">
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">01 / CAREER</span></div>
-            <div class="topic-icon" aria-hidden="true">↗</div>
-            <h3>Career Guidance</h3>
-            <p>Explore academic and professional pathways, opportunities and skill development.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">02 / EDUCATION</span></div>
-            <div class="topic-image-icon"><img src="study.jpg" alt="Education and study"></div>
-            <h3>Educational Guidance</h3>
-            <p>Discuss study strategies, scholarships, academic planning and learning opportunities.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">03 / TECHNOLOGY</span></div>
-            <div class="topic-image-icon"><img src="technology.jpg" alt="Technology"></div>
-            <h3>Technology &amp; AI</h3>
-            <p>Understand artificial intelligence, digital transformation and emerging technologies.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">04 / DATA</span></div>
-            <div class="topic-image-icon"><img src="analytics.jpg" alt="Data analytics"></div>
-            <h3>Data Analytics</h3>
-            <p>Explore Python, SQL, Excel, Power BI and data-driven decision-making.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">05 / DEVELOPMENT</span></div>
-            <div class="topic-icon" aria-hidden="true">✳</div>
-            <h3>Personal Development</h3>
-            <p>Build communication, critical thinking, problem-solving and learning habits.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-          <article class="topic-card">
-            <div class="topic-card-top"><span class="topic-number">06 / FUTURE</span></div>
-            <div class="topic-icon" aria-hidden="true">◎</div>
-            <h3>Future Planning</h3>
-            <p>Think about education, opportunities, goals and future possibilities.</p>
-            <a href="#contact" class="card-link">Explore Topic →</a>
-          </article>
-        </div>
-      </div>
-    </section>
+<section id="how" class="alt center">
+  <h2>How It Works</h2>
+  <ol class="steps">
+    <li><span>📅</span><b>Send a request</b></li>
+    <li><span>✅</span><b>Wait for review</b></li>
+    <li><span>💳</span><b>Make payment</b></li>
+    <li><span>🎥</span><b>Join your conversation</b></li>
+  </ol>
+</section>
 
-    <section class="feature-section">
-      <div class="container feature-grid">
-        <div class="feature-image">
-          <img src="technology.jpg" alt="Technology and digital innovation">
-          <div class="feature-image-caption">IDEAS. INNOVATION. POSSIBILITY.</div>
-        </div>
-        <div class="feature-content">
-          <div class="eyebrow"><span class="eyebrow-line"></span>THINK BEYOND TODAY</div>
-          <h2>The Future Belongs to Those Who <span>Keep Learning.</span></h2>
-          <p>Technology, artificial intelligence and new ideas are changing how we study, work and solve problems.</p>
-          <p>Understanding these developments helps us think critically, recognise opportunities and prepare for the future.</p>
-          <a href="#topics" class="btn btn-primary">Discover More ↗</a>
-        </div>
-      </div>
-    </section>
+<section id="pricing" class="center">
+  <h2>Rs. 100 per Session</h2>
+  <p>20 minutes of one-to-one guidance.</p>
+  <p>Pay by Easypaisa or JazzCash after receiving instructions. Anyone under 18 needs parent or guardian involvement.</p>
+  <a class="btn" href="#contact">Book Now</a>
+</section>
 
-    <section class="process section" id="how-it-works">
-      <div class="container">
-        <div class="centered-heading"><h2>How It Works</h2></div>
-        <div class="process-grid">
-          <div class="process-card"><div class="process-icon">📅</div><h3>Send a Request</h3><p>Email your topic and preferred time.</p></div>
-          <div class="process-connector">→</div>
-          <div class="process-card"><div class="process-icon">✅</div><h3>Wait for Review</h3><p>Requests depend on availability.</p></div>
-          <div class="process-connector">→</div>
-          <div class="process-card"><div class="process-icon">💳</div><h3>Make Payment</h3><p>Pay after receiving instructions.</p></div>
-          <div class="process-connector">→</div>
-          <div class="process-card"><div class="process-icon">🎥</div><h3>Join Your Conversation</h3><p>Join once your booking is confirmed.</p></div>
-        </div>
-      </div>
-    </section>
+<section id="faq" class="alt">
+  <h2>Questions</h2>
+  <details><summary>What is Coffee with Azmat?</summary><p>Short conversations about education, careers, technology and growth.</p></details>
+  <details><summary>Do I actually receive coffee?</summary><p>No. It means a friendly conversation.</p></details>
+  <details><summary>Are discussions online?</summary><p>The intended format is online.</p></details>
+  <details><summary>How long is a session?</summary><p>About 20 minutes.</p></details>
+  <details><summary>Can I suggest a new topic?</summary><p>Yes, send it by email.</p></details>
+  <details><summary>Is my booking automatically confirmed?</summary><p>No. Wait for a confirmation email.</p></details>
+</section>
 
-    <section class="pricing section" id="pricing">
-      <div class="container">
-        <div class="centered-heading">
-          <h2>Simple &amp; Transparent</h2>
-          <p>One-to-one guidance in a short, focused format.</p>
-        </div>
-        <div class="pricing-card">
-          <div class="pricing-card-left">
-            <span class="small-label">ONE-TO-ONE</span>
-            <h3>Conversation</h3>
-            <p>A focused discussion around one topic and your questions.</p>
-            <div class="pricing-divider"></div>
+<section id="contact" class="center">
+  <h2>Start a Conversation</h2>
+  <p>Email your name, topic and preferred date and time.</p>
+  <a class="btn" href="mailto:azmattanveer409@gmail.com?subject=Booking%20request">Send a Booking Request</a>
+  <p>A request does not confirm a booking. If you are under 18, include a parent or guardian. Guidance is informational, with no guaranteed outcomes.</p>
+</section>
+</main>
+
+<footer>Sometimes, you don’t need a long lecture. You just need a meaningful conversation.</footer>
+<script src="script.js"></script>
+</body>
+</html>pricing-divider"></div>
             <ul class="pricing-features">
               <li>✓ One selected discussion topic</li>
               <li>✓ Questions and answers</li>
