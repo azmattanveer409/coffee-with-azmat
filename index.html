@@ -1,621 +1,779 @@
 
-:root {
-  --white: #ffffff;
-  --background: #faf9f6;
-  --cream: #f3eee5;
-  --beige: #e9dfd0;
-  --sand: #d7c6ae;
-  --brown: #765b43;
-  --brown-dark: #493829;
-  --ink: #292722;
-  --muted: #77736c;
-  --border: #e9e4dc;
-  --shadow: 0 15px 45px rgba(61, 48, 34, 0.07);
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--ink);
-  font-family: "DM Sans", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-h1, h2, h3, h4, p {
-  margin-top: 0;
-}
-
-h1, h2, h3, .brand, .footer-brand {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  display: block;
-  width: 100%;
-}
-
-button, input, select, textarea {
-  font: inherit;
-}
-
-button, a, input, select, textarea {
-  -webkit-tap-highlight-color: transparent;
-}
-
-::selection {
-  background: var(--beige);
-  color: var(--brown-dark);
-}
-
-/* HEADER */
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  min-height: 78px;
-  padding: 12px 6%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(15px);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  color: var(--brown-dark);
-  font-size: 1.35rem;
-  white-space: nowrap;
-}
-
-.brand-mark {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--brown);
-  border: 1px solid var(--beige);
-  font-family: "Playfair Display", Georgia, serif;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 23px;
-}
-
-nav a {
-  color: #555149;
-  font-size: 0.87rem;
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-
-nav a:hover {
-  color: var(--brown);
-}
-
-.nav-cta {
-  padding: 11px 18px;
-  border-radius: 30px;
-  background: var(--brown);
-  color: white;
-}
-
-.nav-cta:hover {
-  background: var(--brown-dark);
-  color: white;
-}
-
-.menu-button {
-  display: none;
-  padding: 9px 15px;
-  border: 1px solid var(--border);
-  border-radius: 25px;
-  background: white;
-  color: var(--brown-dark);
-  cursor: pointer;
-}
-
-/* GENERAL */
-
-.section {
-  padding: 100px max(6%, calc((100% - 1160px) / 2));
-}
-
-.eyebrow {
-  display: inline-block;
-  margin-bottom: 18px;
-  color: var(--brown);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 2.2px;
-}
-
-.section-heading {
-  max-width: 700px;
-  margin-bottom: 48px;
-}
-
-.section-heading h2,
-.booking-intro h2,
-.contact-card h2 {
-  margin-bottom: 18px;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-  letter-spacing: -1.2px;
-}
-
-.section-heading h2 span,
-.booking-intro h2 span,
-.contact-card h2 span {
-  color: var(--brown);
-}
-
-.section-heading p {
-  max-width: 620px;
-  color: var(--muted);
-}
-
-.centered {
-  margin-left: auto;
-  margin-right: auto;
-  text-align: center;
-}
-
-.centered p {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.primary-button,
-.light-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  min-height: 51px;
-  padding: 13px 23px;
-  border: 0;
-  border-radius: 30px;
-  background: var(--brown);
-  color: white;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-
-.primary-button:hover {
-  background: var(--brown-dark);
-  transform: translateY(-2px);
-}
-
-.text-button {
-  color: var(--brown-dark);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.text-button:hover {
-  color: var(--brown);
-}
-
-/* HERO */
-
-.hero {
-  min-height: 650px;
-  padding: 85px 8%;
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  align-items: center;
-  gap: 70px;
-  background:
-    radial-gradient(circle at 85% 20%, #f0e9de 0, transparent 35%),
-    var(--background);
-}
-
-.hero-content {
-  max-width: 620px;
-}
-
-.hero h1 {
-  margin-bottom: 24px;
-  font-size: clamp(3rem, 6vw, 5rem);
-  letter-spacing: -2px;
-}
-
-.hero h1 span {
-  color: var(--brown);
-}
-
-.hero-description {
-  max-width: 510px;
-  margin-bottom: 30px;
-  color: var(--muted);
-  font-size: 1.08rem;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 25px;
-}
-
-.hero-note {
-  max-width: 430px;
-  margin-top: 35px;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
-.hero-visual {
-  position: relative;
-  max-width: 530px;
-  width: 100%;
-  justify-self: center;
-  padding: 0 20px 35px 0;
-}
-
-.hero-image-wrap {
-  height: 410px;
-  overflow: hidden;
-  border-radius: 8px 100px 8px 8px;
-  background: var(--beige);
-  box-shadow: var(--shadow);
-}
-
-.hero-image-wrap img {
-  height: 100%;
-  object-fit: cover;
-}
-
-.floating-note {
-  position: absolute;
-  left: -35px;
-  bottom: 70px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 17px 22px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-
-.note-icon {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--cream);
-  color: var(--brown);
-  font-size: 1.3rem;
-}
-
-.floating-note strong,
-.floating-note small {
-  display: block;
-}
-
-.floating-note strong {
-  font-size: 0.9rem;
-}
-
-.floating-note small {
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.hero-label {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  color: var(--brown);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 2px;
-}
-
-/* INTRO STRIP */
-
-.intro-strip {
-  padding: 27px 8%;
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  gap: 20px;
-  background: white;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.intro-strip div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.strip-number {
-  color: var(--brown);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.intro-strip strong {
-  font-size: 0.9rem;
-}
-
-/* ABOUT */
-
-.about-section {
-  background: white;
-}
-
-.profile-card {
-  display: grid;
-  grid-template-columns: 0.75fr 1.25fr;
-  gap: 55px;
-  align-items: start;
-  padding: 35px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--background);
-  box-shadow: var(--shadow);
-}
-
-.profile-photo {
-  position: sticky;
-  top: 110px;
-  overflow: hidden;
-  border-radius: 15px;
-  background: var(--beige);
-}
-
-.profile-photo img {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.photo-caption {
-  display: block;
-  padding: 13px;
-  background: var(--cream);
-  color: var(--brown);
-  text-align: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.profile-content h3 {
-  margin-bottom: 25px;
-  font-size: 2.2rem;
-}
-
-.profile-content h4 {
-  margin-bottom: 7px;
-  color: var(--brown-dark);
-  font-size: 1rem;
-}
-
-.profile-content p {
-  margin-bottom: 15px;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-
-.profile-details {
-  display: grid;
-  gap: 22px;
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-.detail-label {
-  display: block;
-  margin-bottom: 10px;
-  color: var(--brown);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.skills {
-  margin-top: 30px;
-  padding-top: 25px;
-  border-top: 1px solid var(--border);
-}
-
-.skill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.skill-list span {
-  padding: 7px 13px;
-  border: 1px solid var(--beige);
-  border-radius: 30px;
-  background: white;
-  color: var(--brown-dark);
-  font-size: 0.78rem;
-}
-
-/* TOPICS */
-
-.topics-section {
-  background: var(--background);
-}
-
-.topic-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.topic-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 8px 25px rgba(61, 48, 34, 0.035);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.topic-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow);
-}
-
-.topic-image {
-  position: relative;
-  height: 190px;
-  overflow: hidden;
-  background: var(--cream);
-}
-
-.topic-image img,
-.topic-image-placeholder {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.topic-card:hover .topic-image img,
-.topic-card:hover .topic-image-placeholder {
-  transform: scale(1.05);
-}
-
-.topic-symbol {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.93);
-  color: var(--brown);
-  font-size: 1.2rem;
-}
-
-.career-image {
-  background:
-    linear-gradient(135deg, rgba(234, 223, 208, 0.15), rgba(118, 91, 67, 0.2)),
-    url("laptop.jpg") center / cover;
-}
-
-.topic-simple {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(135deg, #eee5d8, #d9c8b2);
-}
-
-.topic-simple-two {
-  background: linear-gradient(135deg, #e8e3da, #cbbca7);
-}
-
-.simple-symbol {
-  color: rgba(92, 68, 46, 0.7);
-  font-family: Georgia, serif;
-  font-size: 5rem;
-}
-
-.topic-content {
-  padding: 23px;
-}
-
-.topic-number {
-  display: block;
-  margin-bottom: 11px;
-  color: var(--brown);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-}
-
-.topic-content h3 {
-  margin-bottom: 10px;
-  font-size: 1.35rem;
-}
-
-.topic-content p {
-  margin-bottom: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.section-disclaimer {
-  max-width: 850px;
-  margin: 35px auto 0;
-  color: var(--muted);
-  text-align: center;
-  font-size: 0.8rem;
-}
-
-/* TECHNOLOGY FEATURE */
-
-.technology-feature {
-  min-height: 440px;
-  display: flex;
-  align-items: center;
-  padding: 70px 9%;
-  background:
-    linear-gradient(90deg, rgba(37, 32, 26, 0.86), rgba(37, 32, 26, 0.4)),
-    url("technology.jpg") center 45% / cover;
-}
-
-.technology-overlay {
-  max-width: 570px;
-  color: white;
-}
-
-.technology-overlay .eyebrow {
-  color: #e6d4bc;
-}
-
-.technology-overlay h2 {
-  margin-bottom: 18px;
-  font-size: clamp(2.8rem, 6vw, 4.2rem);
-}
-
-.technology-overlay p {
-  max-width: 470px;
-  margin-bottom: 28px;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.light-button {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Coffee with Azmat | A Small Conversation. A Better Direction.</title>
+
+  <meta name="description" content="Coffee with Azmat is a space for meaningful conversations about education, career development, technology, artificial intelligence and data analytics.">
+
+  <meta name="theme-color" content="#faf9f6">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="home">
+    <div class="container nav-container">
+
+      <a href="#home" class="logo">
+        Coffee <span>with Azmat.</span>
+      </a>
+
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary nav-button">
+        Let's Connect <span>↗</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+      </button>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            A SPACE FOR MEANINGFUL CONVERSATIONS
+          </div>
+
+          <h1>
+            A Small Conversation.
+            <span>A Better Direction.</span>
+          </h1>
+
+          <p class="hero-description">
+            Sometimes, the right conversation can make
+            a big difference. Explore new ideas, understand
+            opportunities, and discover a better direction
+            through meaningful discussions.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">
+              Discover My Story <span>↗</span>
+            </a>
+
+            <a href="#topics" class="text-link">
+              Explore Topics <span>→</span>
+            </a>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-bottom-line"></div>
+            <p>LEARN. DISCUSS. GROW.</p>
+          </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+          <div class="hero-image-frame">
+            <img src="laptop.jpg" alt="Laptop and workspace">
+          </div>
+
+          <div class="hero-image-label">
+            <span class="label-dot"></span>
+            IDEAS THAT MOVE YOU FORWARD
+          </div>
+
+          <div class="hero-floating-card">
+            <span class="floating-card-icon">✳</span>
+            <div>
+              <strong>Think Better.</strong>
+              <p>Move Forward.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- INTRODUCTION STRIP -->
+    <section class="intro-strip">
+      <div class="container intro-strip-inner">
+        <p>EDUCATION</p>
+        <span>✳</span>
+        <p>TECHNOLOGY</p>
+        <span>✳</span>
+        <p>CAREER</p>
+        <span>✳</span>
+        <p>PERSONAL GROWTH</p>
+        <span>✳</span>
+        <p>NEW IDEAS</p>
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="container">
+
+        <div class="section-heading about-heading">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-line"></span>
+              A LITTLE ABOUT ME
+            </div>
+
+            <h2>
+              The Person Behind
+              <span>the Conversation.</span>
+            </h2>
+          </div>
+
+          <p>
+            Every meaningful conversation begins with
+            curiosity, experience, and a willingness to learn.
+          </p>
+        </div>
+
+
+        <div class="about-grid">
+
+          <div class="about-image-wrap">
+            <img src="azmat.jpg" alt="Portrait of Azmat Tanveer">
+
+            <div class="about-image-caption">
+              <span>AZMAT TANVEER</span>
+              <span>EDUCATOR & DATA ANALYST</span>
+            </div>
+          </div>
+
+
+          <div class="about-content">
+
+            <span class="small-label">MY JOURNEY</span>
+
+            <h3>
+              Learning, Exploring,
+              and Sharing Ideas.
+            </h3>
+
+            <p>
+              I am a Mathematics graduate with an interest
+              in education, technology, artificial intelligence,
+              and data analytics.
+            </p>
+
+            <p>
+              My academic and professional journey has
+              allowed me to explore analytical thinking,
+              problem-solving, teaching, and data-driven
+              decision-making. I believe that knowledge
+              becomes more valuable when it is shared
+              and explained in a simple, meaningful way.
+            </p>
+
+            <div class="profile-details">
+
+              <div class="profile-detail">
+                <span class="detail-number">01</span>
+                <div>
+                  <h4>Education</h4>
+                  <p>
+                    BS Mathematics<br>
+                    Abbottabad University of Science and Technology
+                  </p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="detail-number">02</span>
+                <div>
+                  <h4>Professional Experience</h4>
+                  <p>
+                    Mathematics Subject Specialist<br>
+                    Previous Data Analyst Experience
+                  </p>
+                </div>
+              </div>
+
+              <div class="profile-detail">
+                <span class="detail-number">03</span>
+                <div>
+                  <h4>Technical Skills</h4>
+                  <p>
+                    Python, SQL, Excel, Power BI,
+                    Data Analysis and Machine Learning
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <a href="#topics" class="text-link">
+              Explore What We Can Discuss <span>→</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TOPICS -->
+    <section class="topics section" id="topics">
+      <div class="container">
+
+        <div class="section-heading centered-heading">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            AREAS OF INTEREST
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <h2>
+            Conversations That
+            <span>Inspire Growth.</span>
+          </h2>
+
+          <p>
+            Explore different areas of knowledge,
+            discover useful perspectives, and learn
+            something valuable along the way.
+          </p>
+
+        </div>
+
+
+        <div class="topics-grid">
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">01 / CAREER</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-icon">↗</div>
+
+            <h3>Career Guidance</h3>
+
+            <p>
+              Explore academic and professional pathways,
+              career opportunities, and skill development.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">02 / EDUCATION</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-image-icon">
+              <img src="study.jpg" alt="Education and study">
+            </div>
+
+            <h3>Educational Guidance</h3>
+
+            <p>
+              Discuss study strategies, scholarships,
+              academic planning, and learning opportunities.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">03 / TECHNOLOGY</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-image-icon">
+              <img src="technology.jpg" alt="Technology">
+            </div>
+
+            <h3>Technology & AI</h3>
+
+            <p>
+              Understand artificial intelligence,
+              digital transformation, and emerging technologies.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">04 / DATA</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-image-icon">
+              <img src="analytics.jpg" alt="Data analytics">
+            </div>
+
+            <h3>Data Analytics</h3>
+
+            <p>
+              Explore Python, SQL, Excel, Power BI,
+              data analysis, and intelligent decision-making.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">05 / DEVELOPMENT</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-icon">✳</div>
+
+            <h3>Personal Development</h3>
+
+            <p>
+              Develop communication, critical thinking,
+              problem-solving, and lifelong learning habits.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+
+          <article class="topic-card">
+            <div class="topic-card-top">
+              <span class="topic-number">06 / FUTURE</span>
+              <span class="topic-arrow">↗</span>
+            </div>
+
+            <div class="topic-icon">◎</div>
+
+            <h3>Future Planning</h3>
+
+            <p>
+              Think strategically about education,
+              opportunities, goals, and future possibilities.
+            </p>
+
+            <a href="#contact" class="card-link">
+              Explore Topic <span>→</span>
+            </a>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FEATURE SECTION -->
+    <section class="feature-section">
+      <div class="container feature-grid">
+
+        <div class="feature-image">
+          <img src="technology.jpg" alt="Technology and digital innovation">
+
+          <div class="feature-image-caption">
+            IDEAS. INNOVATION. POSSIBILITY.
+          </div>
+        </div>
+
+        <div class="feature-content">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            THINK BEYOND TODAY
+          </div>
+
+          <h2>
+            The Future Belongs
+            to Those Who
+            <span>Keep Learning.</span>
+          </h2>
+
+          <p>
+            The world is changing rapidly. Technology,
+            artificial intelligence, and new ideas are
+            transforming how we study, work, and solve problems.
+          </p>
+
+          <p>
+            Understanding these developments helps us
+            think critically, recognise opportunities,
+            and prepare for the future.
+          </p>
+
+          <a href="#topics" class="btn btn-primary">
+            Discover More <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="process section" id="how-it-works">
+      <div class="container">
+
+        <div class="section-heading centered-heading">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            SIMPLE & MEANINGFUL
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <h2>
+            How It <span>Works.</span>
+          </h2>
+
+          <p>
+            A straightforward approach to exploring ideas
+            and making every discussion meaningful.
+          </p>
+
+        </div>
+
+
+        <div class="process-grid">
+
+          <div class="process-card">
+            <span class="process-number">01</span>
+            <div class="process-icon">⌕</div>
+            <h3>Choose a Topic</h3>
+            <p>
+              Select an area that interests you
+              from the available discussion topics.
+            </p>
+          </div>
+
+          <div class="process-connector">→</div>
+
+          <div class="process-card">
+            <span class="process-number">02</span>
+            <div class="process-icon">✎</div>
+            <h3>Share Your Questions</h3>
+            <p>
+              Think about the questions, ideas,
+              and concepts you want to explore.
+            </p>
+          </div>
+
+          <div class="process-connector">→</div>
+
+          <div class="process-card">
+            <span class="process-number">03</span>
+            <div class="process-icon">✳</div>
+            <h3>Learn & Explore</h3>
+            <p>
+              Exchange perspectives, develop understanding,
+              and discover new possibilities.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PRICING -->
+    <section class="pricing section" id="pricing">
+      <div class="container">
+
+        <div class="section-heading centered-heading">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            SESSION INFORMATION
+            <span class="eyebrow-line"></span>
+          </div>
+
+          <h2>
+            Simple & <span>Transparent.</span>
+          </h2>
+
+          <p>
+            An overview of the planned one-to-one
+            discussion format.
+          </p>
+
+        </div>
+
+
+        <div class="pricing-card">
+
+          <div class="pricing-card-left">
+
+            <span class="small-label">PLANNED DISCUSSION</span>
+
+            <h3>
+              One-to-One
+              <span>Conversation</span>
+            </h3>
+
+            <p>
+              A focused discussion designed around
+              one selected topic, questions, and ideas.
+            </p>
+
+            <div class="pricing-divider"></div>
+
+            <ul class="pricing-features">
+              <li><span>✓</span> One selected discussion topic</li>
+              <li><span>✓</span> Questions and answers</li>
+              <li><span>✓</span> Simple explanations</li>
+              <li><span>✓</span> Useful learning resources</li>
+            </ul>
+
+          </div>
+
+
+          <div class="pricing-card-right">
+
+            <span class="small-label">SESSION FORMAT</span>
+
+            <div class="price-amount">
+              <span>Rs.</span> 100
+            </div>
+
+            <p class="price-duration">20 minutes</p>
+
+            <div class="pricing-divider"></div>
+
+            <p class="pricing-note">
+              Any future session or payment arrangements
+              will require appropriate parent or guardian
+              involvement.
+            </p>
+
+            <a href="#contact" class="btn btn-primary">
+              Request Information <span>↗</span>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq-grid">
+
+        <div class="faq-intro">
+
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            NEED SOME CLARITY?
+          </div>
+
+          <h2>
+            Frequently Asked
+            <span>Questions.</span>
+          </h2>
+
+          <p>
+            Here are some answers to common questions
+            about Coffee with Azmat.
+          </p>
+
+          <a href="#contact" class="text-link">
+            Still have a question? <span>→</span>
+          </a>
+
+        </div>
+
+
+        <div class="faq-list">
+
+          <details class="faq-item">
+            <summary>
+              What is Coffee with Azmat?
+              <span class="faq-plus">+</span>
+            </summary>
+
+            <p>
+              Coffee with Azmat is a platform focused on
+              meaningful discussions about education,
+              career awareness, technology, data analytics,
+              and personal development.
+            </p>
+          </details>
+
+
+          <details class="faq-item">
+            <summary>
+              Which topics can I discuss?
+              <span class="faq-plus">+</span>
+            </summary>
+
+            <p>
+              You can explore educational guidance,
+              career opportunities, artificial intelligence,
+              technology, data analytics, and personal growth.
+            </p>
+          </details>
+
+
+          <details class="faq-item">
+            <summary>
+              Are discussions conducted online?
+              <span class="faq-plus">+</span>
+            </summary>
+
+            <p>
+              The intended format is online discussion.
+              Any arrangements require appropriate
+              parent or guardian involvement.
+            </p>
+          </details>
+
+
+          <details class="faq-item">
+            <summary>
+              Can I suggest a new topic?
+              <span class="faq-plus">+</span>
+            </summary>
+
+            <p>
+              Yes. You can share your suggestions
+              and ideas through the contact email.
+            </p>
+          </details>
+
+
+          <details class="faq-item">
+            <summary>
+              How long is a planned discussion?
+              <span class="faq-plus">+</span>
+            </summary>
+
+            <p>
+              The planned discussion format is
+              approximately 20 minutes.
+            </p>
+          </details>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+      <div class="container contact-inner">
+
+        <div class="contact-decoration">✳</div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-line"></span>
+          LET'S START A CONVERSATION
+          <span class="eyebrow-line"></span>
+        </div>
+
+        <h2>
+          Every Great Idea
+          Starts with a <span>Conversation.</span>
+        </h2>
+
+        <p>
+          Have a question, an idea, or a topic you'd
+          like to explore? Feel free to get in touch.
+        </p>
+
+        <a
+          href="mailto:azmattanveer409@gmail.com"
+          class="btn btn-dark"
+        >
+          Send an Email <span>↗</span>
+        </a>
+
+        <p class="contact-note">
+          Contact and any arrangements should be managed
+          with appropriate parent or guardian involvement.
+        </p>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            Coffee <span>with Azmat.</span>
+          </a>
+
+          <p>
+            A small conversation.
+            A better direction.
+          </p>
+        </div>
+
+
+        <div class="footer-column">
+          <h4>EXPLORE</h4>
+          <a href="#about">About</a>
+          <a href="#topics">Topics</a>
+          <a href="#how-it-works">How It Works</a>
+        </div>
+
+
+        <div class="footer-column">
+          <h4>INFORMATION</h4>
+          <a href="#pricingight-button {
   background: white;
   color: var(--brown-dark);
 }
