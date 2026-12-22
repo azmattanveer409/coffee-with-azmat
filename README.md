@@ -1,34 +1,32 @@
-# Coffee with Azmat
+# ☕ Coffee with Azmat
 
-## Run locally
-Open `index.html`, or run `python -m http.server` and visit http://localhost:8000
+### A Small Conversation. A Better Direction.
 
-## Connect bookings (free)
-1. Create a Google Sheet. Keep sharing **Restricted**.
-2. Extensions > Apps Script, paste `Code.gs`, save.
-3. Run `setup` once and approve the permissions.
-4. Deploy > New deployment > Web app. Execute as **Me**, access **Anyone**.
-5. Copy the `/exec` URL into `endpoint` in `script.js`.
-6. Send a test request and check the Sheet.
-After editing the script: Deploy > Manage deployments > Edit > New version.
+Coffee with Azmat is a personal guidance platform offering affordable 20-minute conversations about education, career planning, technology, digital skills, and personal development.
 
-## Publish on GitHub Pages
-1. Create a public repository, e.g. `coffee-with-azmat`.
-2. Upload `index.html`, `style.css`, `script.js`.
-3. Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save.
-4. Your site appears at `https://USERNAME.github.io/coffee-with-azmat/`.
+**Session Contribution: PKR 100 | Duration: 20 Minutes**
 
-Cloudflare Pages: Workers & Pages > create a Pages project > upload the same files.
+*Coffee represents a friendly and meaningful conversation. No actual coffee or food is provided.*
 
-## Personalise
-- Profile: replace the bracketed text in `index.html`. Put `<img src="photo.jpg" alt="Azmat">` inside `.photo` and upload the photo.
-- Contact and payment text: edit `CONFIG` in `script.js`.
+---
 
-## Manage bookings
-Each row is one request. Review it, set **Booking status** to Approved, email payment instructions, check the money in your Easypaisa/JazzCash history (not a screenshot), set **Verified**, then **Confirmed** and email the time and place.
+## 📌 Project Overview
 
-## Limits
-- Email and payment checks are manual. The site does not block double bookings.
-- The form is public, so spam is possible. A hidden trap field catches only simple bots.
-- Delete old records you no longer need.
-- For minors, contact the guardian yourself before confirming; a ticked box is not proof.
+The purpose of Coffee with Azmat is to make educational and career guidance more accessible and affordable.
+
+The platform allows individuals to request meaningful conversations, discuss their goals, explore opportunities, and identify practical next steps.
+
+## 🚀 Run Locally
+
+You can run the website directly from your computer or use a local Python server.
+
+**Option 1: Open Directly**
+- Download the project files.
+- Open `index.html` in your browser.
+
+**Option 2: Run Using Python**
+
+Open a terminal in the project folder and execute:
+
+```bash
+python -m http.server
