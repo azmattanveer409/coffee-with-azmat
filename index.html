@@ -1,515 +1,1291 @@
 
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+:root {
+  --white: #ffffff;
+  --background: #faf9f6;
+  --cream: #f3eee5;
+  --beige: #e9dfd0;
+  --sand: #d7c6ae;
+  --brown: #765b43;
+  --brown-dark: #493829;
+  --ink: #292722;
+  --muted: #77736c;
+  --border: #e9e4dc;
+  --shadow: 0 15px 45px rgba(61, 48, 34, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: "DM Sans", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, p {
+  margin-top: 0;
+}
+
+h1, h2, h3, .brand, .footer-brand {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--beige);
+  color: var(--brown-dark);
+}
+
+/* HEADER */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: 78px;
+  padding: 12px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--brown-dark);
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  border: 1px solid var(--beige);
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+nav a {
+  color: #555149;
+  font-size: 0.87rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--brown);
+}
+
+.nav-cta {
+  padding: 11px 18px;
+  border-radius: 30px;
+  background: var(--brown);
+  color: white;
+}
+
+.nav-cta:hover {
+  background: var(--brown-dark);
+  color: white;
+}
+
+.menu-button {
+  display: none;
+  padding: 9px 15px;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: white;
+  color: var(--brown-dark);
+  cursor: pointer;
+}
+
+/* GENERAL */
+
+.section {
+  padding: 100px max(6%, calc((100% - 1160px) / 2));
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--brown);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+}
+
+.section-heading {
+  max-width: 700px;
+  margin-bottom: 48px;
+}
+
+.section-heading h2,
+.booking-intro h2,
+.contact-card h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  letter-spacing: -1.2px;
+}
+
+.section-heading h2 span,
+.booking-intro h2 span,
+.contact-card h2 span {
+  color: var(--brown);
+}
+
+.section-heading p {
+  max-width: 620px;
+  color: var(--muted);
+}
+
+.centered {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.centered p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.primary-button,
+.light-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  min-height: 51px;
+  padding: 13px 23px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--brown);
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.primary-button:hover {
+  background: var(--brown-dark);
+  transform: translateY(-2px);
+}
+
+.text-button {
+  color: var(--brown-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.text-button:hover {
+  color: var(--brown);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  padding: 85px 8%;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 70px;
+  background:
+    radial-gradient(circle at 85% 20%, #f0e9de 0, transparent 35%),
+    var(--background);
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.hero h1 {
+  margin-bottom: 24px;
+  font-size: clamp(3rem, 6vw, 5rem);
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--brown);
+}
+
+.hero-description {
+  max-width: 510px;
+  margin-bottom: 30px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.hero-note {
+  max-width: 430px;
+  margin-top: 35px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.hero-visual {
+  position: relative;
+  max-width: 530px;
+  width: 100%;
+  justify-self: center;
+  padding: 0 20px 35px 0;
+}
+
+.hero-image-wrap {
+  height: 410px;
+  overflow: hidden;
+  border-radius: 8px 100px 8px 8px;
+  background: var(--beige);
+  box-shadow: var(--shadow);
+}
+
+.hero-image-wrap img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.floating-note {
+  position: absolute;
+  left: -35px;
+  bottom: 70px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px 22px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.note-icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 1.3rem;
+}
+
+.floating-note strong,
+.floating-note small {
+  display: block;
+}
+
+.floating-note strong {
+  font-size: 0.9rem;
+}
+
+.floating-note small {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.hero-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  color: var(--brown);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+  padding: 27px 8%;
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: white;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.intro-strip div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.strip-number {
+  color: var(--brown);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.intro-strip strong {
+  font-size: 0.9rem;
+}
+
+/* ABOUT */
+
+.about-section {
+  background: white;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 55px;
+  align-items: start;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--background);
+  box-shadow: var(--shadow);
+}
+
+.profile-photo {
+  position: sticky;
+  top: 110px;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--beige);
+}
+
+.profile-photo img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.photo-caption {
+  display: block;
+  padding: 13px;
+  background: var(--cream);
+  color: var(--brown);
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.profile-content h3 {
+  margin-bottom: 25px;
+  font-size: 2.2rem;
+}
+
+.profile-content h4 {
+  margin-bottom: 7px;
+  color: var(--brown-dark);
+  font-size: 1rem;
+}
+
+.profile-content p {
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.profile-details {
+  display: grid;
+  gap: 22px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--brown);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.skills {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-list span {
+  padding: 7px 13px;
+  border: 1px solid var(--beige);
+  border-radius: 30px;
+  background: white;
+  color: var(--brown-dark);
+  font-size: 0.78rem;
+}
+
+/* TOPICS */
+
+.topics-section {
+  background: var(--background);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.topic-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 8px 25px rgba(61, 48, 34, 0.035);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.topic-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: var(--cream);
+}
+
+.topic-image img,
+.topic-image-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.topic-card:hover .topic-image img,
+.topic-card:hover .topic-image-placeholder {
+  transform: scale(1.05);
+}
+
+.topic-symbol {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.93);
+  color: var(--brown);
+  font-size: 1.2rem;
+}
+
+.career-image {
+  background:
+    linear-gradient(135deg, rgba(234, 223, 208, 0.15), rgba(118, 91, 67, 0.2)),
+    url("laptop.jpg") center / cover;
+}
+
+.topic-simple {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #eee5d8, #d9c8b2);
+}
+
+.topic-simple-two {
+  background: linear-gradient(135deg, #e8e3da, #cbbca7);
+}
+
+.simple-symbol {
+  color: rgba(92, 68, 46, 0.7);
+  font-family: Georgia, serif;
+  font-size: 5rem;
+}
+
+.topic-content {
+  padding: 23px;
+}
+
+.topic-number {
+  display: block;
+  margin-bottom: 11px;
+  color: var(--brown);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.topic-content h3 {
+  margin-bottom: 10px;
+  font-size: 1.35rem;
+}
+
+.topic-content p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.section-disclaimer {
+  max-width: 850px;
+  margin: 35px auto 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* TECHNOLOGY FEATURE */
+
+.technology-feature {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  background:
+    linear-gradient(90deg, rgba(37, 32, 26, 0.86), rgba(37, 32, 26, 0.4)),
+    url("technology.jpg") center 45% / cover;
+}
+
+.technology-overlay {
+  max-width: 570px;
+  color: white;
+}
+
+.technology-overlay .eyebrow {
+  color: #e6d4bc;
+}
+
+.technology-overlay h2 {
+  margin-bottom: 18px;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+}
+
+.technology-overlay p {
+  max-width: 470px;
+  margin-bottom: 28px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.light-button {
+  background: white;
+  color: var(--brown-dark);
+}
+
+.light-button:hover {
+  background: var(--cream);
+  transform: translateY(-2px);
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+  background: white;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.process-card {
+  min-height: 205px;
+  padding: 27px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.process-number {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--brown);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.8rem;
+}
+
+.process-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.process-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* PRICING */
+
+.pricing-section {
+  background: var(--cream);
+}
+
+.pricing-card {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  gap: 50px;
+  align-items: center;
+  padding: 55px;
+  border: 1px solid var(--beige);
+  border-radius: 20px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.pricing-copy h2 {
+  margin-bottom: 20px;
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+}
+
+.pricing-copy h2 span {
+  color: var(--brown);
+}
+
+.pricing-copy p {
+  max-width: 470px;
+  color: var(--muted);
+}
+
+.price-panel {
+  padding: 35px;
+  border-radius: 15px;
+  background: var(--cream);
+  text-align: center;
+}
+
+.price-label {
+  color: var(--brown);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.price {
+  margin: 15px 0 0;
+  color: var(--brown-dark);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 3.2rem;
+  font-weight: 600;
+}
+
+.price-duration {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.price-divider {
+  height: 1px;
+  margin: 22px 0;
+  background: var(--beige);
+}
+
+.price-panel p {
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+}
+
+.price-small {
+  color: var(--muted);
+  font-size: 0.76rem !important;
+}
+
+.payment-note {
+  margin-top: 22px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--brown);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.payment-note strong {
+  color: var(--brown-dark);
+}
+
+.payment-note p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 0.87rem;
+}
+
+/* BOOKING */
+
+.booking-section {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  align-items: start;
+  gap: 55px;
+  background: white;
+}
+
+.booking-intro {
+  position: sticky;
+  top: 115px;
+}
+
+.booking-intro > p {
+  color: var(--muted);
+}
+
+.booking-reminder {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 12px;
+  background: var(--cream);
+}
+
+.booking-reminder strong {
+  color: var(--brown-dark);
+}
+
+.booking-reminder p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--background);
+  box-shadow: var(--shadow);
+}
+
+.booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--brown-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 13px;
+  border: 1px solid #ded6ca;
+  border-radius: 9px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+  border-color: var(--brown);
+  box-shadow: 0 0 0 3px rgba(118, 91, 67, 0.1);
+}
+
+.booking-form textarea {
+  resize: vertical;
+}
+
+.booking-form fieldset {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--beige);
+  border-radius: 10px;
+}
+
+.booking-form fieldset[hidden] {
+  display: none;
+}
+
+.booking-form legend {
+  padding: 0 8px;
+  color: var(--brown);
+  font-weight: 700;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.booking-form .check {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.booking-form .check input {
+  width: auto;
+  margin-top: 5px;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.booking-form button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-status {
+  margin: 0;
+  color: var(--brown);
+  font-size: 0.85rem;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+
+/* FAQ */
+
+.faq-section {
+  background: var(--background);
+}
+
+.faq-list {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.faq-list details {
+  padding: 22px 5px;
+  border-bottom: 1px solid var(--beige);
+}
+
+.faq-list summary {
+  position: relative;
+  padding-right: 30px;
+  color: var(--brown-dark);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  position: absolute;
+  right: 4px;
+  top: -4px;
+  color: var(--brown);
+  font-size: 1.5rem;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list details p {
+  max-width: 700px;
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* CONTACT */
+
+.contact-section {
+  padding-top: 65px;
+  padding-bottom: 65px;
+  background: white;
+}
+
+.contact-card {
+  padding: 60px 35px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 90% 15%, #e9dfd0 0, transparent 32%),
+    var(--background);
+  text-align: center;
+}
+
+.contact-card p {
+  max-width: 550px;
+  margin: 0 auto 25px;
+  color: var(--muted);
+}
+
+.contact-email {
+  margin-top: 20px !important;
+  margin-bottom: 0 !important;
+  font-size: 0.85rem;
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding: 55px 8% 25px;
+  background: var(--brown-dark);
+  color: white;
+  text-align: center;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: white;
+  font-size: 1.8rem;
+}
+
+.site-footer > p {
+  max-width: 600px;
+  margin: 0 auto 25px;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.footer-links {
+  margin-bottom: 30px;
+}
+
+.footer-links a {
+  color: #e9dfd0;
+  font-size: 0.85rem;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.76rem;
+}
+
+.footer-bottom a {
+  color: white;
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 3px solid #ad8c69;
+  outline-offset: 3px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1050px) {
+  .site-header {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  nav a {
+    font-size: 0.8rem;
+  }
+
+  .hero {
+    gap: 35px;
+  }
+
+  .booking-section {
+    gap: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+  .site-header {
+    min-height: 70px;
+    padding: 12px 5%;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    font-size: 1.15rem;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 0 5px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 11px 5px;
+    font-size: 0.9rem;
+  }
+
+  nav .nav-cta {
+    margin-top: 7px;
+    padding: 12px 18px;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 70px 7%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 10vw, 4rem);
+  }
+
+  .hero-visual {
+    max-width: 500px;
+  }
+
+  .hero-image-wrap {
+    height: 320px;
+    border-top-right-radius: 75px;
+  }
+
+  .floating-note {
+    left: -8px;
+    bottom: 65px;
+  }
+
+  .section {
+    padding: 75px 6%;
+  }
+
+  .profile-card {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 22px;
+  }
+
+  .profile-photo {
+    position: static;
+    max-width: 330px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .profile-photo img {
+    aspect-ratio: 4 / 4;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pricing-card {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  .booking-section {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-intro {
+    position: static;
+  }
+
+  .booking-form {
+    padding: 23px;
+  }
+
+  .technology-feature {
+    min-height: 400px;
+    padding: 60px 7%;
+  }
+}
+
+@media (max-width: 520px) {
+  body {
+    font-size: 15px;
+  }
+
+  .hero {
+    padding-top: 55px;
+    padding-bottom: 60px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero-image-wrap {
+    height: 260px;
+  }
+
+  .floating-note {
+    left: -5px;
+    bottom: 55px;
+    padding: 12px;
+  }
+
+  .floating-note small {
+    max-width: 170px;
+  }
+
+  .intro-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 25px 8%;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .section-heading h2,
+  .booking-intro h2,
+  .contact-card h2 {
+    font-size: 2.3rem;
+  }
+
+  .topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topic-image {
+    height: 210px;
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .process-card {
+    min-height: 0;
+  }
+
+  .pricing-card {
+    padding: 22px;
+  }
+
+  .price-panel {
+    padding: 25px 15px;
+  }
+
+  .booking-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .booking-form fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .wide {
+    grid-column: 1;
+  }
+
+  .booking-form fieldset .wide {
+    grid-column: 1;
+  }
+
+  .contact-card {
+    padding: 45px 20px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
 
-<title>Coffee with Azmat | A Small Conversation. A Better Direction.</title>
-
-<meta name="description" content="Meaningful 20-minute conversations about education, career development, technology and digital skills.">
-
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-<a class="brand" href="#home">Coffee with Azmat</a>
-
-<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-
-<nav id="nav">
-<a href="#about">About</a>
-<a href="#topics">Topics</a>
-<a href="#how">How it works</a>
-<a href="#pricing">Pricing</a>
-<a href="#faq">FAQ</a>
-<a href="#contact">Contact</a>
-<a class="btn" href="#book">Book a Conversation</a>
-</nav>
-</header>
-
-<main>
-
-<!-- HERO SECTION -->
-
-<section id="home" class="hero">
-
-<div>
-<h1>A Small Conversation. A Better Direction.</h1>
-
-<p>
-Twenty minutes to talk through your studies, career or next skill.
-Sometimes that is enough to see your next step.
-</p>
-
-<a class="btn" href="#book">Book a Conversation</a>
-
-<p class="small">
-"Coffee" means a friendly, meaningful conversation.
-No food or drinks are provided.
-</p>
-</div>
-
-<div class="cup" role="img" aria-label="20 minutes for Rs. 100">
-<b>20 min</b>
-<span>Rs. 100</span>
-</div>
-
-</section>
-
-
-<!-- ABOUT SECTION -->
-
-<section id="about">
-
-<h2>About Me</h2>
-
-<p>
-Welcome to Coffee with Azmat, a space designed for meaningful
-conversations about education, career development, technology,
-artificial intelligence and personal growth.
-</p>
-
-<div class="profile">
-
-<div class="photo">
-<img src="azmat.jpg" alt="Portrait of Azmat Tanveer">
-</div>
-
-<div class="profile-content">
-
-<h3>Azmat Tanveer</h3>
-
-<h4>Biography</h4>
-
-<p>
-I am a Mathematics graduate, educator, and data analyst with
-a strong interest in technology, artificial intelligence,
-and data-driven problem-solving. I enjoy learning new skills,
-exploring innovative technologies, and sharing knowledge
-with others.
-</p>
-
-<p>
-Through Coffee with Azmat, I aim to create a friendly
-environment where students, graduates and young learners
-can discuss education, career development, technology,
-and future opportunities.
-</p>
-
-<h4>Education</h4>
-
-<p>
-<strong>BS Mathematics</strong><br>
-Abbottabad University of Science and Technology (AUST)<br>
-2021–2025 | CGPA: 3.50/4.00
-</p>
-
-<h4>Professional Experience</h4>
-
-<p>
-<strong>Mathematics Subject Specialist</strong><br>
-Government Higher Secondary School (DSS) Majhuhan,
-Abbottabad<br>
-August 2025–Present
-</p>
-
-<p>
-<strong>Data Analyst</strong><br>
-Zynex Solutions (Remote)<br>
-June 2025–January 2026
-</p>
-
-<h4>Skills</h4>
-
-<ul>
-<li>Mathematics and Analytical Thinking</li>
-<li>Python Programming</li>
-<li>SQL and Microsoft Excel</li>
-<li>Power BI and Data Visualization</li>
-<li>Data Analysis and Exploratory Data Analysis</li>
-<li>Machine Learning Fundamentals</li>
-<li>Artificial Intelligence and Prompt Engineering</li>
-<li>Teaching and Knowledge Sharing</li>
-</ul>
-
-</div>
-</div>
-</section>
-
-
-<!-- TOPICS SECTION -->
-
-<section id="topics" class="alt">
-
-<h2>What We Can Discuss</h2>
-
-<div class="grid">
-
-<article>
-<i>🧭</i>
-<h3>Career Guidance</h3>
-<p>
-Career paths, professional opportunities, planning,
-decision-making and skills development.
-</p>
-</article>
-
-<article>
-<i>🎓</i>
-<h3>Educational Guidance</h3>
-<p>
-Subject and degree choices, university plans,
-scholarships and study strategies.
-</p>
-</article>
-
-<article>
-<i>💻</i>
-<h3>Technology and Digital Skills</h3>
-<p>
-Artificial intelligence, prompt engineering,
-data analytics, productivity tools and learning resources.
-</p>
-</article>
-
-<article>
-<i>📊</i>
-<h3>Data Analytics</h3>
-<p>
-Introduction to Python, SQL, Excel, Power BI,
-data visualization and analytical thinking.
-</p>
-</article>
-
-<article>
-<i>🌱</i>
-<h3>Personal Development</h3>
-<p>
-Goal setting, time management, productivity,
-confidence and self-improvement.
-</p>
-</article>
-
-<article>
-<i>🗺️</i>
-<h3>Future Planning</h3>
-<p>
-Learning priorities, opportunities, action plans,
-ideas and ambitions.
-</p>
-</article>
-
-</div>
-
-<p class="small">
-These are informal, educational and informational conversations,
-not psychological, medical, legal or financial counselling.
-No job, scholarship, admission or career outcome is guaranteed.
-</p>
-
-</section>
-
-
-<!-- HOW IT WORKS -->
-
-<section id="how">
-
-<h2>How It Works</h2>
-
-<ol class="steps">
-
-<li>
-<b>Send a request.</b>
-Choose your topic and preferred time.
-</li>
-
-<li>
-<b>Wait for review.</b>
-Requests depend on availability and approval.
-</li>
-
-<li>
-<b>Receive payment instructions.</b>
-The account manager will communicate arrangements privately.
-</li>
-
-<li>
-<b>Payment verification.</b>
-Payments are checked manually.
-</li>
-
-<li>
-<b>Receive confirmation.</b>
-Join your scheduled conversation after confirmation.
-</li>
-
-</ol>
-
-</section>
-
-
-<!-- PRICING -->
-
-<section id="pricing" class="dark">
-
-<h2>Rs. 100 per Session</h2>
-
-<p>
-20 minutes per conversation. Online or supervised
-in person at a suitable public place.
-Your own internet or travel costs are separate.
-</p>
-
-<h3>Payment Information</h3>
-
-<p id="payText">
-Payment arrangements, if applicable, are communicated
-privately by the account manager with parent or guardian oversight.
-</p>
-
-</section>
-
-
-<!-- BOOKING FORM -->
-
-<section id="book">
-
-<h2>Book a Conversation</h2>
-
-<p>
-<strong>Sending this form does not confirm a booking.</strong>
-Please do not make any payment until you receive
-approved payment instructions.
-</p>
-
-<form id="form">
-
-<label>
-Full Name
-<input name="name" required maxlength="80" autocomplete="name">
-</label>
-
-<label>
-Email
-<input name="email" type="email" required maxlength="120" autocomplete="email">
-</label>
-
-<label>
-City
-<input name="city" required maxlength="60">
-</label>
-
-<label>
-Age Range (Optional)
-<select name="age">
-<option value="">Prefer not to say</option>
-<option>Under 18</option>
-<option>18–22</option>
-<option>23–30</option>
-<option>31+</option>
-</select>
-</label>
-
-<label>
-Are you under 18?
-<select name="minor" id="minor" required>
-<option value="">Choose</option>
-<option>No</option>
-<option>Yes</option>
-</select>
-</label>
-
-<fieldset id="guardian" hidden disabled>
-
-<legend>Parent or Guardian</legend>
-
-<label>
-Their Name
-<input name="guardianName" required maxlength="80">
-</label>
-
-<label>
-Their Email or Phone
-<input name="guardianContact" required maxlength="120">
-</label>
-
-<label class="check">
-<input type="checkbox" name="consent" value="Yes" required>
-I am the parent/guardian. I consent and will be involved,
-including attending any in-person meeting.
-</label>
-
-</fieldset>
-
-<label>
-Meeting Format
-<select name="format" required>
-<option value="">Choose</option>
-<option>Online</option>
-<option>Supervised in person</option>
-</select>
-</label>
-
-<label>
-Preferred Date
-<input name="date" type="date" required>
-</label>
-
-<label>
-Preferred Time (Pakistan Time)
-<input name="time" type="time" required>
-</label>
-
-<label>
-Main Topic
-<select name="category" required>
-<option value="">Choose</option>
-<option>Career guidance</option>
-<option>Educational guidance</option>
-<option>Technology and digital skills</option>
-<option>Data analytics</option>
-<option>Personal development</option>
-<option>Future planning</option>
-</select>
-</label>
-
-<label class="wide">
-What Would You Like to Discuss?
-<textarea name="details" rows="4" required maxlength="600"></textarea>
-<span class="small">
-Please leave out sensitive details such as ID numbers
-or health information.
-</span>
-</label>
-
-<label>
-Payment Preference
-<select name="payment" required>
-<option value="">Choose</option>
-<option>Easypaisa</option>
-<option>JazzCash</option>
-</select>
-</label>
-
-<label class="check wide">
-<input type="checkbox" required>
-I agree that my details are used to handle this request,
-and that submitting it is not a confirmation.
-</label>
-
-<input name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-<button class="btn wide" type="submit">
-Send Booking Request
-</button>
-
-<p id="status" class="wide" role="status"></p>
-
-</form>
-
-</section>
-
-
-<!-- FAQ -->
-
-<section id="faq" class="alt">
-
-<h2>Frequently Asked Questions</h2>
-
-<details>
-<summary>What is Coffee with Azmat?</summary>
-<p>
-A short, affordable conversation about education,
-careers, technology and digital skills.
-</p>
-</details>
-
-<details>
-<summary>Do I actually receive coffee?</summary>
-<p>
-No. Coffee is simply a metaphor for a friendly,
-meaningful conversation.
-</p>
-</details>
-
-<details>
-<summary>How long is each session and what does it cost?</summary>
-<p>
-Each session lasts 20 minutes and costs Rs. 100.
-</p>
-</details>
-
-<details>
-<summary>Can I book online or meet in person?</summary>
-<p>
-You can request either. In-person meetings require
-appropriate parent or guardian supervision and a suitable public place.
-</p>
-</details>
-
-<details>
-<summary>Which payment methods are available?</summary>
-<p>
-Easypaisa and JazzCash may be arranged privately
-by the account manager with guardian oversight.
-</p>
-</details>
-
-<details>
-<summary>Is my booking automatically confirmed?</summary>
-<p>
-No. Your request must first be reviewed and approved.
-You will receive confirmation separately.
-</p>
-</details>
-
-<details>
-<summary>Can I reschedule?</summary>
-<p>
-You can request a change through the contact email.
-A new time depends on availability.
-</p>
-</details>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact">
-
-<h2>Get in Touch</h2>
-
-<p>
-Have a question about education, career development,
-technology or digital skills?
-You can contact us by email.
-</p>
-
-<p>
-<strong>Email:</strong>
-<a href="mailto:azmattanveer409@gmail.com">
-azmattanveer409@gmail.com
-</a>
-</p>
-
-</section>
-
-</main>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-<p>
-Sometimes, you don't need a long lecture or an expensive
-consultation. You just need a meaningful conversation
 to help you see your next step.
 </p>
 
