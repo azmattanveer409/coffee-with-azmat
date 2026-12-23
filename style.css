@@ -1,84 +1,37 @@
 
-/* FOOTER DESIGN */
+/* REFINED BRANDING */
 
-.footer {
-  background: #29251f;
-  color: #f8f5ef;
-  padding: 55px 8% 20px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
+.logo {
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 30px;
-  padding-bottom: 35px;
+  gap: 8px;
+  font-family: var(--heading-font);
+  font-size: 20px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.footer-brand .logo {
-  color: #fff;
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  text-decoration: none;
+.logo-cup {
+  font-family: var(--body-font);
+  font-size: 20px;
+}
+
+.logo-text {
+  color: var(--dark);
+}
+
+.logo-text strong {
+  color: var(--brown);
   font-weight: 700;
 }
 
-.footer-brand p {
-  color: #c9c0b3;
-  margin-top: 12px;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links a,
-.footer-bottom a {
-  color: #e7dfd2;
-  text-decoration: none;
-  font-size: 14px;
-  transition: color 0.3s ease;
-}
-
-.footer-links a:hover,
-.footer-bottom a:hover {
-  color: #c9a878;
-}
-
-.footer-bottom {
-  border-top: 1px solid #514a40;
-  padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.footer-bottom p {
-  color: #bcb3a7;
-  font-size: 13px;
-}
-
-@media (max-width: 600px) {
-  .footer {
-    padding: 40px 6% 20px;
+@media (max-width: 380px) {
+  .logo {
+    font-size: 17px;
+    gap: 6px;
   }
 
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-links {
-    gap: 15px;
-  }
-
-  .footer-bottom {
-    align-items: flex-start;
-    flex-direction: column;
+  .logo-cup {
+    font-size: 18px;
   }
 }
