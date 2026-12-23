@@ -1,32 +1,32 @@
-# ☕ Coffee with Azmat
+# ☕ Coffee with **Azmat**
 
-### A Small Conversation. A Better Direction.
+### ✨ *A Small Conversation. A Better Direction.* ✨
 
-Coffee with Azmat is a personal guidance platform offering affordable 20-minute conversations about education, career planning, technology, digital skills, and personal development.
-
-**Session Contribution: PKR 100 | Duration: 20 Minutes**
-
-*Coffee represents a friendly and meaningful conversation. No actual coffee or food is provided.*
+## 🌐 [**VISIT THE WEBSITE →**](https://azmattanveer409.github.io/coffee-with-azmat/)
 
 ---
 
-## 📌 Project Overview
+**Coffee with Azmat** is a personal guidance platform by **Azmat Tanveer**, *Mathematics Educator and Data Analyst*. It turns **knowledge into direction** and **ideas into possibilities** through friendly, meaningful conversations.
 
-The purpose of Coffee with Azmat is to make educational and career guidance more accessible and affordable.
+## 💬 **What We Can Explore**
 
-The platform allows individuals to request meaningful conversations, discuss their goals, explore opportunities, and identify practical next steps.
+| | |
+|---|---|
+| 🎯 **Career Guidance** | 🎓 **Educational Guidance** |
+| 🤖 **Technology & AI** | 📊 **Data Analytics** |
+| 🌱 **Personal Development** | 🧭 **Future Planning** |
+| 📚 **Study & Learning** | 💡 **Innovation & Ideas** |
 
-## 🚀 Run Locally
+## 🤝 **One Conversation**
 
-You can run the website directly from your computer or use a local Python server.
+⏱️ **20 Minutes**   •  📝 **Easy Booking Form**
 
-**Option 1: Open Directly**
-- Download the project files.
-- Open `index.html` in your browser.
+---
 
-**Option 2: Run Using Python**
+> ### *“Sometimes, you don’t need a long lecture. You just need a meaningful conversation.”*
 
-Open a terminal in the project folder and execute:
+## 🚀 [**Book Your Conversation**](https://azmattanveer409.github.io/coffee-with-azmat/#book)
 
-```bash
-python -m http.server
+📩 **azmattanveer409@gmail.com**
+
+<sub>Guidance is informational and educational. Booking requests are subject to confirmation; visitors under 18 need parent or guardian involvement.</sub>
